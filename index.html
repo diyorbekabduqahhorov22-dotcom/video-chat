@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maxfiy Video Chat</title>
+    <script src="https://meet.jit.si/external_api.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: sans-serif;
+        }
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+        #login-screen {
+            background: #1e1e1e;
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.7);
+        }
+        h2 {
+            margin-bottom: 10px;
+            color: #00ff88;
+        }
+        p {
+            margin-bottom: 20px;
+            color: #aaaaaa;
+        }
+        input {
+            padding: 12px;
+            width: 100%;
+            max-width: 300px;
+            margin-bottom: 15px;
+            border: none;
+            border-radius: 6px;
+            outline: none;
+            font-size: 16px;
+            background: #2a2a2a;
+            color: #fff;
+        }
+        button {
+            padding: 12px 24px;
+            background-color: #00ff88;
+            color: #000000;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            width: 100%;
+            max-width: 300px;
+        }
+        button:hover {
+            background-color: #00cc6a;
+        }
+        #error-msg {
+            color: #ff4444;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        #meet-container {
+            width: 100%;
+            height: 100%;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="login-screen">
+        <h2>Maxfiy Video Chat</h2>
+        <p>Chatga kirish uchun parolni kiriting</p>
+        <input type="text" id="secret-password" placeholder="Parolni yozing..." autocomplete="off">
+        <br>
+        <button onclick="checkPassword()">Kirish</button>
+        <div id="error-msg"></div>
+    </div>
+
+    <div id="meet-container"></div>
+
+    <script>
+        // HOZIRGI PAROL: 123 (Buni xohlaganingizcha o'zgartirishingiz mumkin)
+        const TO_GRI_PAROL = "123"; 
+
+        function checkPassword() {
+            const kiritilganParol = document.getElementById('secret-password').value.trim();
+            const errorDiv = document.getElementById('error-msg');
+
+            if (kiritilganParol === TO_GRI_PAROL) {
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('meet-container').style.display = 'block';
+
+                const domain = 'meet.jit.si';
+                const options = {
+                    roomName: "MaxfiyChatXonasi_2026",
+                    width: '100%',
+                    height: '100%',
+                    parentNode: document.querySelector('#meet-container'),
+                    configOverwrite: {
+                        startWithAudioMuted: false,
+                        startWithVideoMuted: false
+                    }
+                };
+                const api = new JitsiMeetExternalAPI(domain, options);
+            } else {
+                errorDiv.innerText = "Parol noto'g'ri!";
+            }
+        }
+    </script>
+</body>
+</html>
