@@ -1,15 +1,35 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import io from 'socket.io-client';
+
+// Server manzili (agar localda sinasangiz localhost, internetga chiqarsangiz server manzili bo'ladi)
+const socket = io.connect('http://localhost:3001');
 
 export default function ChatRoom({ name, onLeave }) {
-    const [messages, setMessages] = useState([
-        { user: "Tizim", text: `Xush kelibsiz, ${name.username}! "${name.room}" xonasiga ulandingiz.` }
-    ]);
+    const [messages, setMessages] = useState([]);
     const [text, setText] = useState('');
 
-    const sendMessage = (e) => {
+    useEffect(() => {
+        socket.emit('join_room', name.room);
+
+        socket.on('receive_message', (data) => {
+            setMessages(prev => [...prev, data]);
+        });
+
+        return () => {
+            socket.off('receive_message');
+        };
+    }, [name.room]);
+
+    const sendMessage = async (e) => {
         e.preventDefault();
         if (text.trim()) {
-            setMessages(prev => [...prev, { user: name.username, text }]);
+            const messageData = {
+                room: name.room,
+                user: name.username,
+                text: text,
+            };
+
+            await socket.emit('send_message', messageData);
             setText('');
         }
     };
