@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import io from 'socket.io-client';
 
 // Server manzili (agar localda sinasangiz localhost, internetga chiqarsangiz server manzili bo'ladi)
-const socket = io.connect('http://localhost:3001');
+const socket = io.connect('https://sizning-server-manzilingiz.onrender.com');
 
 export default function ChatRoom({ name, onLeave }) {
     const [messages, setMessages] = useState([]);
